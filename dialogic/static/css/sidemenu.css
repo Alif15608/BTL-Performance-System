@@ -1,0 +1,107 @@
+.sidebar ul {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+.sidebar li {
+    padding: 5px 0; /* Vertical padding (top/bottom) */
+    margin: 0; /* Remove any additional margin */
+}
+.sidebar a {
+    text-decoration: none;
+    display: block;
+    padding: 0px 0px; /* Padding to control spacing within links */
+    font-size: 16px; /* Font size */
+}
+.sidebar a:hover {
+    background-color: #f8f9fa;
+}
+.dropdown-menu {
+    display: none; /* Ensure the dropdown is hidden by default */
+    background-color: white;
+    list-style: none;
+    padding: 10px;
+    border: 1px solid #ccc;
+    margin-top: 5px;
+    position: static; /* Allow dropdown to be positioned normally */
+    width: 150px;
+}
+.dropdown-menu li {
+    padding: 1px 10px;
+}
+.dropdown-menu li a {
+    font-size: 14px;
+    color: black;
+    text-decoration: none;
+}
+.dropdown-menu li a:hover {
+    background-color: #f0f0f0;
+}
+/* Ensure dropdown does not overlap other content */
+.dropdown {
+    position: relative;
+}
+.dropdown .toggle {
+    cursor: pointer;
+}
+.caret {
+    margin-left: 5px;
+    border-width: 4px;
+    border-style: solid;
+    border-color: transparent transparent black transparent;
+    display: inline-block;
+    width: 0;
+    height: 0;
+    transition: transform 0.3s ease; 
+}
+.caret-up {
+    transform: rotate(180deg); 
+}
+
+/* test */
+.dropdown-menu_1 {
+    display: none; /* Ensure the dropdown is hidden by default */
+    background-color: white;
+    list-style: none;
+    padding: 10px;
+    border: 1px solid #ccc;
+    margin-top: 5px;
+    position: static; /* Allow dropdown to be positioned normally */
+    width: 150px;
+}
+.dropdown-menu_1 li {
+    padding: 1px 10px;
+}
+.dropdown-menu_1 li a {
+    font-size: 14px;
+    color: black;
+    text-decoration: none;
+}
+.dropdown-menu_1 li a:hover {
+    background-color: #f0f0f0;
+}
+.dropdown-menu_2 {
+    display: none; /* Ensure the dropdown is hidden by default */
+    background-color: white;
+    list-style: none;
+    padding: 10px;
+    border: none;
+    margin-top: 5px;
+    position: static; /* Allow dropdown to be positioned normally */
+    width: 150px;
+}
+.dropdown-menu_2 li {
+    padding: 1px 10px;
+}
+.dropdown-menu_2 li a {
+    font-size: 14px;
+    color: black;
+    text-decoration: none;
+}
+.dropdown-menu_2 li a:hover {
+    background-color: #f0f0f0;
+}
+.dropdown-menu_2 li a {
+    font-size: 12px;
+}
+

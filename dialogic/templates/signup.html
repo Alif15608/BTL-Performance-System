@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signup Page</title>
+    {% load static %}
+    {% comment %} <link rel="stylesheet" href="{% static 'css/media.css' %}"> {% endcomment %}
+    <link rel="stylesheet" href="{% static "css/signup.css" %}">
+</head>
+<body>
+    <div class="header">
+        <img src="{% static "images/mir logo.png" %}" alt="Mir Telecom Logo">
+        <h1>Mir Telecom Performance System</h1>
+    </div>
+    <div class="signup-container">
+        <div class="image-container">
+            <img src="{% static "images/mir1.png" %}" alt="Signup Image">
+        </div>
+        
+        <div class="signup-form-container">
+            
+            <form method="post" action="{% url 'signup' %}" class="signup-form">
+                {% csrf_token %}
+                <h2>Sign Up</h2><br>
+                <label for="username">Username</label>
+                <input type="text" id="username" placeholder="Enter name" name="username" required>
+                <label for="email">Email</label>
+                <input type="email" id="email" placeholder="Enter email" name="email" required>
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Enter password" name="password1" required>
+                <label for="confirm-password">Confirm Password</label>
+                <input type="password" id="confirm-password" placeholder="Confirm password" name="password2" required>
+                <label for="roleid">Is SuperUser?</label>
+                <input type="number" id="roleid" placeholder="Enter Binary Value" name="roleid" required>
+                <label for="firstname">First Name</label>
+                <input type="text" id="firstname" placeholder="Enter First Name" name="fname" required>
+                <label for="lastname">Last Name</label>
+                <input type="text" id="lastname" placeholder="Enter Last Name" name="lname" required>
+                <button type="submit">Sign Up</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

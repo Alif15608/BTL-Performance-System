@@ -1,0 +1,28 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    padding-bottom: 0px; /* To avoid overlapping the footer */
+}
+.d-flex {
+    flex: 1; 
+}
+.content {
+    padding-bottom: 80px; /* Ensure enough space for the footer */
+    margin-left: 190px; /* Offset content by sidebar width */
+    margin-top: 40px; /* Offset content by header height */
+    margin-bottom: 50px; /* Offset content by footer height */
+    padding: 15px;
+    overflow-y: auto; /* Allow content scrolling */
+    position: relative; /* Ensure the content is scrollable */
+    /* display: flex;
+    justify-content: center; 
+    align-items: center;  */
+}
+
+

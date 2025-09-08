@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mir Tel Dashboard</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/home.css' %}"> <!-- Updated to link to the new CSS file -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.0/xlsx.full.min.js"></script>
+</head>
+<body>
+
+    <div class="d-flex">    
+        <div class="content">
+            <main>
+                <h2>Your Search Result</h2>
+                <!-- Display Results Section -->
+                <div>
+                    <button class="btn btn-success mb-3" id="exportButton">Export</button>
+                    <div class="table-responsive">
+                        <table id="resultsTable" class="table table-striped table-bordered table-hover">
+                            <thead class="thead-dark">
+                                <tr>
+                                    <th>Start Time</th>
+                                    <th>End Time</th>
+                                    <th>A Party</th>
+                                    <th>B Party</th>
+                                    <th>Originating IP</th>
+                                    <th>Terminating IP</th>
+                                    <th>Duration (Sec)</th>
+                                    <th>Cause Code 1</th>
+                                    <th>Cause Code 2</th>
+                                    <th>Incoming Route</th>
+                                    <th>Outgoing Route</th>
+                                    <th>In Partner</th>
+                                    <th>Out Partner</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for summary in results %}
+                                <tr>
+                                    <td>{{ summary.StartTime|date:"Y-m-d H:i:s" }}</td>
+                                    <td>{{ summary.EndTime|date:"Y-m-d H:i:s" }}</td>
+                                    <td>{{ summary.OriginatingCallingNumber }}</td>
+                                    <td>{{ summary.OriginatingCalledNumber }}</td>
+                                    <td>{{ summary.OriginatingIP }}</td>
+                                    <td>{{ summary.TerminatingIP }}</td>
+                                    <td>{{ summary.DurationSec }}</td>
+                                    <td>{{ summary.EgressQ850CauseCodeValue }}</td>
+                                    <td>{{ summary.IngressReleaseCodeValue }}</td>
+                                    <td>{{ summary.IncomingRoute }}</td>
+                                    <td>{{ summary.OutgoingRoute }}</td>
+                                    <td>{{ summary.InPartnerName }}</td>
+                                    <td>{{ summary.OutPartnerName }}</td>
+                                </tr>
+                                {% empty %} 
+                                <tr>
+                                    <td colspan="7" class="text-center">No results found.</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    <script>
+                        document.getElementById('exportButton').addEventListener('click', function() {
+                            // Get the table element
+                            var table = document.getElementById('resultsTable');
+        
+                            // Create a new workbook and add the table data
+                            var wb = XLSX.utils.table_to_book(table, { sheet: "Results" });
+        
+                            // Export the workbook to an Excel file
+                            XLSX.writeFile(wb, 'results22.xlsx');
+                        });
+                    </script>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

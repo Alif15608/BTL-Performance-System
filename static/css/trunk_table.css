@@ -1,0 +1,29 @@
+table {
+    width: 100%; /* Ensure table takes up full width */
+    border-collapse: collapse;
+}
+.table-container {
+    max-height: 520px; /* Adjust the height as needed */
+    overflow-y: auto;
+    overflow-x: auto; /* This ensures horizontal scrolling */
+    margin-bottom: 0px; /* Ensure space for footer */
+}
+thead th {
+    position: sticky;
+    top: 0;
+    background-color: #343a40; /* Background color for the header */
+    color: white; /* Text color */
+    z-index: 10; /* Ensure it stays above the body rows */
+    text-align: center;
+    white-space: nowrap; /* Prevent text from wrapping */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    resize: horizontal; /* Allow header resize */
+    max-width: 150px; /* Limit header width */
+}
+td {
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}

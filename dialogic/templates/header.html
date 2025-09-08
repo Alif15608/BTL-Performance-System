@@ -1,0 +1,11 @@
+<!-- header.html -->
+<header class="d-flex justify-content-between align-items-center">
+    {% load static %}
+    {% comment %} <link rel="stylesheet" href="{% static 'css/media.css' %}"> {% endcomment %}
+    <div style="display: flex; align-items: center; margin-bottom: 10px;">
+    </div>
+    <div>
+        <span>Hi, {{request.user.username }}!</span>
+        <a href="{% url 'settings' %}" class="ml-3">Settings</a>
+    </div>
+</header>

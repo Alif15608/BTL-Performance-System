@@ -1,0 +1,58 @@
+table {
+    width: 100%; /* Ensure table takes up full width */
+    border-collapse: collapse;
+    font-size: 14px;
+}
+.table-container {
+    max-height: 520px; /* Adjust the height as needed */
+    overflow-y: auto;
+    overflow-x: auto; /* This ensures horizontal scrolling */
+    margin-bottom: 0px; /* Ensure space for footer */
+    border: 1px solid #ddd; /* Optional border for the container */
+}
+thead th {
+    position: sticky;
+    top: 0;
+    background-color: #343a40; /* Background color for the header */
+    color: white; /* Text color */
+    z-index: 10; /* Ensure it stays above the body rows */
+    text-align: center;
+    white-space: nowrap; /* Prevent text from wrapping */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    resize: horizontal; /* Allow header resize */
+    max-width: 150px; /* Limit header width */
+    padding: 10px; /* Add padding for better appearance */
+    border: 1px solid #ddd; /* Optional border for headers */
+}
+td {
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 8px; /* Add padding for better appearance */
+    border: 1px solid #ddd; /* Optional border for cells */
+}
+/* Alternate row colors for better readability */
+tbody tr:nth-child(odd) {
+    background-color: #f9f9f9; /* Light gray for odd rows */
+}
+
+tbody tr:nth-child(even) {
+    background-color: #ffffff; /* White for even rows */
+}
+
+/* Hover effect for rows */
+tbody tr:hover {
+    background-color: #e8e8e8; /* Slightly darker gray on hover */
+}
+
+/* Optional footer styling */
+tfoot th {
+    background-color: #343a40; /* Dark background for the footer */
+    color: white; /* White text */
+    text-align: center; /* Center align text in footer */
+    padding: 10px; /* Add padding */
+    border: 1px solid #ddd; /* Optional border for footer */
+}
+

@@ -1,0 +1,17 @@
+/* Footer fixed to the bottom */
+footer {
+    position: fixed;
+    bottom: 0;
+    left: 190px; /* Offset by the sidebar width */
+    right: 0;
+    height: 50px; /* Match the image height or adjust as needed */
+    background-color: #f8f9fa;
+    z-index: 1001;
+    text-align: center;
+    padding: 10px;
+    display: flex;
+    justify-content: center; /* Center the content horizontally */
+    align-items: center; /* Center the content vertically */
+    box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1); /* Optional: add a subtle shadow */
+}
+

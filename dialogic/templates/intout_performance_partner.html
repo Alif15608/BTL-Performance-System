@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BTL Dom</title>
+    {% load static %}
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    {% comment %} <link rel="stylesheet" href="{% static 'css/media.css' %}"> {% endcomment %}
+    <link rel="stylesheet" href="{% static 'css/dom.css' %}">
+    <link rel="stylesheet" href="{% static 'css/table.css' %}">
+    <link rel="stylesheet" href="{% static 'css/sidebar.css' %}">
+    <link rel="stylesheet" href="{% static 'css/header.css' %}">
+    <link rel="stylesheet" href="{% static 'css/footer.css' %}">
+    <link rel="stylesheet" href="{% static 'css/nodata.css' %}">
+    <script src="{% static 'js/filter.js' %}" defer></script>
+    <script src="{% static 'js/table.js' %}" defer></script>
+    <script src="{% static 'js/loading.js' %}" defer></script>
+    <script src="{% static 'js/nodata.js' %}" defer></script>   
+</head>
+<body>
+    <div class="d-flex">
+        {% include 'sidebar.html' %}
+        <div class="content">
+            {% include 'header.html' %}
+            <main>
+                <form method="POST" action="{% url 'out_performance_partner' %}"> 
+                    {% csrf_token %}
+                    <div>
+                        <h5 style="text-align: center;">Trunk Wise</h5>
+                    </div>
+                    <div>
+                        <h6 style="text-align: center;">International Outgoing</h6>
+                    </div>
+                    <div class="filter-row" style="display: flex; align-items: center;">
+                        <!-- Start Date Section -->
+                        <label for="startDate" style="margin-right: 5px;">Start Date :</label>
+                        <input type="date" id="startDate" name="start_date" class="form-select-sm" style="margin-right: 5px;" value="{{ start_date }}">
+                        <input type="text" id="startTime" name="start_time" class="form-select-sm" style="margin-right: 5px;" value="{{ start_time }}">
+                        <!-- End Date Section -->
+                        <label for="endDate" style="margin-right: 5px;">End Date :</label>
+                        <input type="date" id="endDate" name="end_date" class="form-select-sm" style="margin-right: 5px;" value="{{ end_date }}">
+                        <input type="text" id="endTime" name="end_time" class="form-select-sm" value="{{ end_time }}">
+                        <button type="submit" class="btn btn-success" style="margin-left: 220px;">Search</button>
+                        {% if results %}
+                        <button class="btn btn-success" id="exportButton" style="margin-left: 10px;">Export</button>
+                        {% endif %}
+                    </div>
+                    <div class="filter-row border-light" style="display: flex; align-items: center;">
+                        <!-- Incoming Trunk Filter Section -->
+                        <label for="incomingANS" style="margin-right: 5px;">Incoming Trunk :</label>
+                        <input type="checkbox" id="incomingANS" name="incoming_ans" value="1" {% if provider %}checked{% endif %} style="margin-right: 5px;">
+                        <select id="providerSelect" name="provider" class="form-select-sm" style="width: auto; margin-right: 5px;" {% if not provider %}disabled{% endif %}>
+                            <option value="">ALL</option>
+                            <option value="23" {% if provider == '23' %}selected{% endif %}>Grameenphone</option>
+                            <option value="24" {% if provider == '24' %}selected{% endif %}>Robi</option>
+                            <option value="25" {% if provider == '25' %}selected{% endif %}>Banglalink</option>
+                            <option value="28" {% if provider == '28' %}selected{% endif %}>Teletalk</option>
+                            <option value="65" {% if provider == '65' %}selected{% endif %}>ADN</option>
+                            <option value="70" {% if provider == '70' %}selected{% endif %}>BTS</option>
+                            <option value="72" {% if provider == '72' %}selected{% endif %}>InterCloud</option>
+                            <option value="73" {% if provider == '73' %}selected{% endif %}>BracNet</option>
+                            <option value="74" {% if provider == '74' %}selected{% endif %}>NextOnline</option>
+                        </select>   
+                        <!-- Outgoing Trunk Filter Section -->
+                        <label for="outgoingANS" style="margin-right: 5px;">Outgoing Trunk :</label>
+                        <input type="checkbox" id="outgoingANS" name="outgoing_ans" value="1" {% if outgoing_provider %}checked{% endif %} style="margin-right: 5px;">                       
+                        <select id="outgoingProviderSelect" name="outgoing_provider" class="form-select-sm" style="width: auto;" {% if not outgoing_provider %}disabled{% endif %}>
+                            <option value="">ALL</option>
+                            <option value="3" {% if outgoing_provider == '3' %}selected{% endif %}>Bangla Trac</option>
+                            <option value="5" {% if outgoing_provider == '5' %}selected{% endif %}>Digicon</option>
+                            <option value="4" {% if outgoing_provider == '4' %}selected{% endif %}>Global</option>
+                            <option value="2" {% if outgoing_provider == '2' %}selected{% endif %}>Mir</option>
+                            <option value="1" {% if outgoing_provider == '1' %}selected{% endif %}>Novo</option>
+                            <option value="6" {% if outgoing_provider == '6' %}selected{% endif %}>Roots</option>
+                            <option value="7" {% if outgoing_provider == '7' %}selected{% endif %}>Unique</option>
+                            <option value="75" {% if outgoing_provider == '75' %}selected{% endif %}>BG Tel</option>
+                            <option value="76" {% if outgoing_provider == '76' %}selected{% endif %}>HRC</option>
+                            <option value="77" {% if outgoing_provider == '77' %}selected{% endif %}>1 Asia</option>
+                            <option value="78" {% if outgoing_provider == '78' %}selected{% endif %}>Sigma</option>
+                            <option value="79" {% if outgoing_provider == '79' %}selected{% endif %}>DBL</option>
+                            <option value="80" {% if outgoing_provider == '80' %}selected{% endif %}>First</option>
+                            <option value="81" {% if outgoing_provider == '81' %}selected{% endif %}>MOS5</option>
+                            <option value="82" {% if outgoing_provider == '82' %}selected{% endif %}>Cel Tel</option>
+                            <option value="83" {% if outgoing_provider == '83' %}selected{% endif %}>Ranks</option>
+                            <option value="84" {% if outgoing_provider == '84' %}selected{% endif %}>Bangla Tel</option>
+                            <option value="85" {% if outgoing_provider == '85' %}selected{% endif %}>SM Com</option>
+                            <option value="86" {% if outgoing_provider == '86' %}selected{% endif %}>Platinum</option>
+                            <option value="87" {% if outgoing_provider == '87' %}selected{% endif %}>BIGL</option>
+                            <option value="88" {% if outgoing_provider == '88' %}selected{% endif %}>Venus</option>
+                            <option value="89" {% if outgoing_provider == '89' %}selected{% endif %}>Song Bird</option>
+                            <option value="90" {% if outgoing_provider == '90' %}selected{% endif %}>LR Tel</option>
+                        </select>
+                        <!-- Time Segment Filter Section -->
+                        <label for="timesegment" style="margin-left: 5px;">Time Segment :</label>
+                        <select id="segmentselect" name="Segment" class="form-select-sm" style="width: auto; margin-left: 5px;">
+                            <option value="1" {% if Segment == '1' %}selected{% endif %}>Daily</option>
+                            <option value="2" {% if Segment == '2' %}selected{% endif %}>Hourly</option>
+                        </select>
+                    </div>                                                                  
+                </form>
+
+                <div id="loadingSpinner" style="display: none; text-align: center; margin-top: 20px;">
+                    <div class="spinner-border text-success" role="status">
+                        <span class="sr-only">Loading...</span>
+                    </div>
+                    <p>Loading, please wait...</p>
+                </div>
+
+                {% comment %} Table {% endcomment %}
+                <div id="resultsContainer">
+                    {% if results %}
+                    <div class="table-container">
+                        <table id="resultsTable" class="table table-sm table-striped table-bordered border-dark table-hover">
+                            <thead class="thead-dark">
+                                <tr>
+                                    <th>Start Time</th>
+                                    <th>In Partner</th>
+                                    <th>Out Partner</th>                               
+                                    <th>Call Attempts</th> 
+                                    <th>Call Allerts</th>
+                                    <th>Call Answers</th>
+                                    <th>Total Duration(Min)</th>                                
+                                    <th>CSR</th>
+                                    <th>ASR</th>
+                                    <th>ACD</th>
+                                    <th>PDD</th>                                                            
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for summary in results %}
+                                <tr>
+                                    {% if Segment == '1' %}
+                                        <td>{{ summary.Time|date:"Y-m-d" }}</td>
+                                    {% elif Segment == '2' %}
+                                        <td>{{ summary.Time}}</td>
+                                    {% endif %}
+                                    <td>{{ summary.In_TG }}</td>
+                                    <td>{{ summary.Out_TG }}</td>                               
+                                    <td>{{ summary.Call_Attempts }}</td>
+                                    <td>{{ summary.Call_Alerts }}</td>
+                                    <td>{{ summary.Call_Answers }}</td>
+                                    <td>{{ summary.Duration_Min }}</td>                               
+                                    <td>{{ summary.CSR }}%</td>
+                                    <td>{{ summary.ASR }}%</td>
+                                    <td>{{ summary.ACD }}</td>
+                                    <td>{{ summary.PDD }}</td> 
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                        {% elif search_performed %}
+                        <div class="alert alert-warning text-center mt-3" role="alert">
+                            <h4 class="alert-heading">No Data Found !!!</h4>
+                            <p>Please adjust your filters or date range and search again.</p>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div> 
+            </main>
+        </div>
+    </div>
+    {% include 'footer.html' %}
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.2/xlsx.full.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

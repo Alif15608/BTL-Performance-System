@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    {% load static %}
+    {% comment %} <link rel="stylesheet" href="{% static 'css/media.css' %}"> {% endcomment %}
+    <link rel="stylesheet" href="{% static "css/login.css" %}">
+</head>
+<body>
+    <div class="header">
+        <img src="{% static "images/btl03.png" %}" alt="Bangla Telecom Logo">
+        <h1>Bangla Telecom Performance System</h1>
+    </div>
+    <div class="login-container">
+        <div class="image-container">
+            <img src="{% static "images/mir1.png" %}" alt="Login Image">
+        </div>
+        <div class="login-form-container">
+            <form class="login-form" method="post" action="{% url 'login' %}">
+                {% csrf_token %}
+                <h2>Login</h2>
+                {% if error_message %}
+                <div style="color: red; margin-bottom: 10px;">
+                    {{ error_message }}
+                </div>
+                {% endif %}
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" placeholder="Enter Username" required>
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Enter Password" required>
+                <span>
+                    <input type="checkbox" name="remember_me"> Remember Me?
+                </span>
+                <button type="submit">Login</button>             
+            </form>
+        </div>
+    </div>
+</body>
+</html>

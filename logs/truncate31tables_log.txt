@@ -1,0 +1,14 @@
+[Sun 06/22/2025  9:47:57.39] Running truncate_table_31 command 
+[2025-06-22 09:47:58] Truncated table cdr_dom31
+[2025-06-22 09:47:58] Truncated table cdr_intinc31
+[2025-06-22 09:47:58] Truncated table cdr_intout31
+[2025-06-22 09:47:58] Truncated table sum_dom31
+[2025-06-22 09:47:58] Truncated table sum_intinc31
+[2025-06-22 09:47:58] Truncated table sum_intout31
+[Tue 07/22/2025 11:29:44.18] Running truncate_table_31 command 
+[2025-07-22 11:29:45] Truncated table cdr_dom31
+[2025-07-22 11:29:45] Truncated table cdr_intinc31
+[2025-07-22 11:29:45] Truncated table cdr_intout31
+[2025-07-22 11:29:45] Truncated table sum_dom31
+[2025-07-22 11:29:45] Truncated table sum_intinc31
+[2025-07-22 11:29:45] Truncated table sum_intout31

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BTL Dom</title>
+    {% load static %}
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    {% comment %} <link rel="stylesheet" href="{% static 'css/media.css' %}"> {% endcomment %}
+    <link rel="stylesheet" href="{% static 'css/dom.css' %}">
+    <link rel="stylesheet" href="{% static 'css/table.css' %}">
+    <link rel="stylesheet" href="{% static 'css/sidebar.css' %}">
+    <link rel="stylesheet" href="{% static 'css/header.css' %}">
+    <link rel="stylesheet" href="{% static 'css/footer.css' %}">
+    <link rel="stylesheet" href="{% static 'css/nodata.css' %}">
+    <link rel="stylesheet" href="{% static 'css/reloading.css' %}">
+    <script src="{% static 'js/filter.js' %}" defer></script>
+    <script src="{% static 'js/dom_table.js' %}" defer></script> 
+    <script src="{% static 'js/loading.js' %}" defer></script>
+    <script src="{% static 'js/nodata.js' %}" defer></script> 
+    <script src="{% static 'js/reloading.js' %}" defer></script> 
+</head>
+<body>
+    <div class="d-flex">
+        {% include 'sidebar.html' %}
+        <div class="content">
+            {% include 'header.html' %}
+            <main>
+                <form method="POST" action="{% url 'domestic' %}"> 
+                    {% csrf_token %}
+                    <div>
+                        <h5 style="text-align: center;">Domestic</h5>
+                    </div>
+                    <div class="filter-row" style="display: flex; align-items: center;">
+                        <!-- Start Date Section -->
+                        <label for="startDate" style="margin-right: 5px;">Start Date :</label>
+                        <input type="date" id="startDate" name="start_date" class="form-select-sm" style="margin-right: 5px;" value="{{ start_date }}">
+                        <input type="text" id="startTime" name="start_time" class="form-select-sm" style="margin-right: 5px;" value="{{ start_time }}">
+                        <!-- End Date Section -->
+                        <label for="endDate" style="margin-right: 5px;">End Date :</label>
+                        <input type="date" id="endDate" name="end_date" class="form-select-sm" style="margin-right: 5px;" value="{{ end_date }}">
+                        <input type="text" id="endTime" name="end_time" class="form-select-sm" value="{{ end_time }}">
+                        <button type="submit" class="btn btn-success" style="margin-left: 220px;">Search</button>
+                        {% if results %}
+                        <button class="btn btn-success" id="exportButton" style="margin-left: 10px;">Export</button>
+                        {% endif %}
+                    </div>
+                    <div class="filter-row border-light" style="display: flex; align-items: center;">
+                        <!-- Call Statistic Dropdown Section -->
+                        <label for="dropdownFilter" style="margin-right: 5px;">Call Statistic :</label>
+                        <select id="dropdownFilter" name="call_stat" class="form-select-sm" style="width: auto; margin-right: 5px;">
+                            <option value="" {% if not call_stat %}selected{% endif %}>ALL</option>
+                            <option value="1" {% if call_stat == '1' %}selected{% endif %}>Successful</option> 
+                            <option value="2" {% if call_stat == '2' %}selected{% endif %}>Failed</option>
+                        </select>
+                        <!-- Incoming Trunk Filter Section -->
+                        <label for="incomingANS" style="margin-right: 5px;">Incoming Trunk :</label>
+                        <input type="checkbox" id="incomingANS" name="incoming_ans" value="1" {% if provider %}checked{% endif %} style="margin-right: 5px;">
+                        <select id="providerSelect" name="provider" class="form-select-sm" style="width: auto; margin-right: 5px;" {% if not provider %}disabled{% endif %}>
+                            <option value="">ALL</option>
+                            <option value="23" {% if provider == '23' %}selected{% endif %}>Grameenphone</option>
+                            <option value="24" {% if provider == '24' %}selected{% endif %}>Robi</option>
+                            <option value="25" {% if provider == '25' %}selected{% endif %}>Banglalink</option>
+                            <option value="28" {% if provider == '28' %}selected{% endif %}>Teletalk</option>
+                            <option value="65" {% if provider == '65' %}selected{% endif %}>ADN</option>
+                            <option value="70" {% if provider == '70' %}selected{% endif %}>BTS</option>
+                            <option value="72" {% if provider == '72' %}selected{% endif %}>InterCloud</option>
+                            <option value="73" {% if provider == '73' %}selected{% endif %}>BracNet</option>
+                            <option value="74" {% if provider == '74' %}selected{% endif %}>NextOnline</option>
+                        </select>   
+                        <!-- Outgoing Trunk Filter Section -->
+                        <label for="outgoingANS" style="margin-right: 5px;">Outgoing Trunk :</label>
+                        <input type="checkbox" id="outgoingANS" name="outgoing_ans" value="1" {% if outgoing_provider %}checked{% endif %} style="margin-right: 5px;">                       
+                        <select id="outgoingProviderSelect" name="outgoing_provider" class="form-select-sm" style="width: auto;" {% if not outgoing_provider %}disabled{% endif %}>
+                            <option value="">ALL</option>
+                            <option value="23" {% if outgoing_provider == '23' %}selected{% endif %}>Grameenphone</option>
+                            <option value="24" {% if outgoing_provider == '24' %}selected{% endif %}>Robi</option>
+                            <option value="25" {% if outgoing_provider == '25' %}selected{% endif %}>Banglalink</option>
+                            <option value="28" {% if outgoing_provider == '28' %}selected{% endif %}>Teletalk</option>
+                            <option value="65" {% if outgoing_provider == '65' %}selected{% endif %}>ADN</option>
+                            <option value="70" {% if outgoing_provider == '70' %}selected{% endif %}>BTS</option>
+                            <option value="72" {% if outgoing_provider == '72' %}selected{% endif %}>InterCloud</option>
+                            <option value="73" {% if outgoing_provider == '73' %}selected{% endif %}>BracNet</option>
+                            <option value="74" {% if outgoing_provider == '74' %}selected{% endif %}>NextOnline</option>
+                        </select>
+                    </div>
+                    <div class="filter-row" style="display: flex; align-items: center;">
+                        <!-- Incoming IP Filter Section-->
+                        <label for="incomingANSroute" style="margin-right: 5px;">Incoming IP :</label>
+                        <input type="checkbox" id="incomingANSroute" name="incoming_ans_checkbox" value="1" {% if incoming_ans_route %}checked{% endif %} style="margin-right: 5px;">
+                        <select class="form-select-sm" style="width: 450px; margin-right: 5px;" id="incomingANSrouteSelect" name="incoming_ans_route" {% if not incoming_ans_route %}disabled{% endif %}>
+                            <option value="">Select Route IP</option>
+                            {% for route in outgoing_routes %}
+                            <option value="{{ route.route_name }}" {% if incoming_ans_route == route.route_name %}selected{% endif %} >{{ route.description }}({{ route.route_name }})</option>
+                            {% endfor %}
+                        </select>
+                        <!-- Outgoing IP Filter Section -->
+                        <label for="outgoingANSroute" style="margin-right: 5px;">Outgoing IP :</label>
+                        <input type="checkbox" id="outgoingANSroute" name="outgoing_ans_route" value="1" {% if outgoingANSrouteInput %}checked{% endif %} style="margin-right: 5px;">                       
+                        <select class="form-select-sm" style="width: 450px" id="outgoingANSrouteInput" name="outgoingANSrouteInput" {% if not outgoingANSrouteInput %}disabled{% endif %}>
+                            <option value="">Select Route IP</option>
+                            {% for route in outgoing_routes %}
+                            <option value="{{ route.route_name }}" {% if outgoingANSrouteInput == route.route_name %}selected{% endif %}>{{ route.description }}({{ route.route_name }})</option>
+                            {% endfor %}
+                        </select>
+                    </div>                      
+                    <script>
+                        // Function to fetch routes based on Trunk
+                        function fetchRoutes(providerId, routeSelect) { 
+                            routeSelect.innerHTML = '<option value="">Select Route IP</option>'; // Clear the existing options
+                            if (providerId) {
+                                fetch("{% url 'domestic' %}?provider_id=" + providerId, {
+                                    headers: {
+                                        'X-Requested-With': 'XMLHttpRequest' // To ensure Django recognizes this as an Ajax request
+                                    }
+                                })
+                                .then(response => response.json())
+                                .then(data => {
+                                    if (data.routes) {
+                                        data.routes.forEach(route => {
+                                            const option = document.createElement('option');
+                                            option.value = route.route_name;
+                                            option.textContent = `${route.description} (${route.route_name})`;
+                                            routeSelect.appendChild(option);
+                                        });
+                                    } else if (data.error) {
+                                        console.error('Error fetching routes:', data.error);
+                                        alert('Error fetching routes: ' + data.error); 
+                                    }
+                                })
+                                .catch(error => {
+                                    console.error('Error:', error);
+                                    alert('An error occurred while fetching routes. Please try again.'); 
+                                });
+                            }
+                        }               
+                    </script>                                             
+                </form>
+
+                <div id="loadingSpinner" style="display: none; text-align: center; margin-top: 20px;">
+                    <div class="spinner-border text-success" role="status">
+                        <span class="sr-only">Loading...</span>
+                    </div>
+                    <p>Loading, please wait...</p>
+                </div>
+                
+                {% comment %} Table {% endcomment %}
+                <div id="resultsContainer">
+                    {% if results %}
+                    <div class="table-container">
+                        <table id="resultsTable" class="table table-sm table-striped table-bordered border-dark table-hover">
+                            <thead class="thead-dark">
+                                <tr>
+                                    <th>Start Time</th>
+                                    <th>End Time</th>
+                                    <th>A Party</th>
+                                    <th>B Party</th>
+                                    <th>In Partner</th>
+                                    <th>Out Partner</th>
+                                    <th>Duration (Sec)</th>
+                                    <th>Originating IP</th>
+                                    <th>Terminating IP</th>                               
+                                    <th>Incoming Route</th>
+                                    <th>Outgoing Route</th>
+                                    <th>Cause Code Eg</th>
+                                    <th>Cause Code In</th>                               
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for summary in results %}
+                                <tr>
+                                    <td>{{ summary.StartTime|date:"Y-m-d H:i:s" }}</td>
+                                    <td>{{ summary.EndTime|date:"Y-m-d H:i:s" }}</td>
+                                    <td>{{ summary.OriginatingCallingNumber }}</td>
+                                    <td>{{ summary.OriginatingCalledNumber }}</td>
+                                    <td>{{ summary.InPartnerName }}</td>
+                                    <td>{{ summary.OutPartnerName }}</td>
+                                    <td>{{ summary.DurationSec }}</td>
+                                    <td>{{ summary.OriginatingIP }}</td>
+                                    <td>{{ summary.TerminatingIP }}</td>
+                                    <td>{{ summary.IncomingRoute }}</td>
+                                    <td>{{ summary.OutgoingRoute }}</td>
+                                    <td>{{ summary.EgressQ850CauseCodeValue }}</td>
+                                    <td>{{ summary.IngressReleaseCodeValue }}</td> 
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                        {% elif search_performed %}
+                        <div class="alert alert-warning text-center mt-3" role="alert">
+                            <h4 class="alert-heading">No Data Found !!!</h4>
+                            <p>Please adjust your filters or date range and search again.</p>
+                        </div>
+                    {% endif %}
+
+                    {% if search_performed %}
+                    <!-- Pagination -->
+                    <div class="pagination">
+                        {% if current_page > 1 %}
+                            <form method="post" style="display:inline;">
+                                {% csrf_token %}
+                                <input type="hidden" name="page" value="{{ current_page|add:'-1' }}">
+                                <!-- Include all filter parameters as hidden fields -->
+                                <input type="hidden" name="start_date" value="{{ start_date }}">
+                                <input type="hidden" name="start_time" value="{{ start_time }}">
+                                <input type="hidden" name="end_date" value="{{ end_date }}">
+                                <input type="hidden" name="end_time" value="{{ end_time }}">
+                                {% if call_stat %}<input type="hidden" name="call_stat" value="{{ call_stat }}">{% endif %}
+                                {% if provider %}<input type="hidden" name="provider" value="{{ provider }}">{% endif %}
+                                {% if outgoing_provider %}<input type="hidden" name="outgoing_provider" value="{{ outgoing_provider }}">{% endif %}
+                                {% if incoming_ans_route %}<input type="hidden" name="incoming_ans_route" value="{{ incoming_ans_route }}">{% endif %}
+                                {% if outgoingANSrouteInput %}<input type="hidden" name="outgoingANSrouteInput" value="{{ outgoingANSrouteInput }}">{% endif %}
+                                <button type="submit" class="btn btn-primary">Previous</button>
+                            </form>
+                        {% endif %}
+
+                        <span style="margin: 0 10px;">
+                            Page {{ current_page }} (Showing {{ results|length }} of {{ total_records }} records)
+                        </span>
+
+                        {% if results|length == 20000 %}
+                            <form method="post" style="display:inline;">
+                                {% csrf_token %}
+                                <input type="hidden" name="page" value="{{ current_page|add:'1' }}">
+                                <!-- Include all filter parameters as hidden fields -->
+                                <input type="hidden" name="start_date" value="{{ start_date }}">
+                                <input type="hidden" name="start_time" value="{{ start_time }}">
+                                <input type="hidden" name="end_date" value="{{ end_date }}">
+                                <input type="hidden" name="end_time" value="{{ end_time }}">
+                                {% if call_stat %}<input type="hidden" name="call_stat" value="{{ call_stat }}">{% endif %}
+                                {% if provider %}<input type="hidden" name="provider" value="{{ provider }}">{% endif %}
+                                {% if outgoing_provider %}<input type="hidden" name="outgoing_provider" value="{{ outgoing_provider }}">{% endif %}
+                                {% if incoming_ans_route %}<input type="hidden" name="incoming_ans_route" value="{{ incoming_ans_route }}">{% endif %}
+                                {% if outgoingANSrouteInput %}<input type="hidden" name="outgoingANSrouteInput" value="{{ outgoingANSrouteInput }}">{% endif %}
+                                <button type="submit" class="btn btn-primary">Next</button>
+                            </form>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                </div>
+            </main>
+        </div>
+    </div>
+    {% include 'footer.html' %}
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.2/xlsx.full.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

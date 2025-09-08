@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mir Tel Dashboard</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/home.css' %}"> <!-- Updated to link to the new CSS file -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="d-flex">
+        {% include 'sidebar.html' %}
+        <div class="content">
+            {% include 'header.html' %}
+            <main>
+                <form method="POST" action="{% url 'cdr' %}">  <!-- Adjust the URL name as necessary -->
+                    {% csrf_token %}
+                    <!-- Filters Section -->
+                    <div>
+                        <!-- Start Date Section -->
+                        <div>
+                            <div class="filter-row" style="display: flex; align-items: center; margin-bottom: 10px;">
+                                <label for="startDate" style="margin-right: 5px;">Start Date:</label>
+                                    <input type="date" id="startDate" name="start_date" class="form-control col-md-2" style="margin-right: 5px;">
+                                    <input type="text" id="startTime" name="start_time" class="form-control col-md-2" style="margin-right: 5px;" placeholder="00:00:00">
+                            </div>
+                            <!-- End Date Section -->
+                            <div class="filter-row border-light" style="display: flex; align-items: center; margin-bottom: 10px;">
+                                <label for="endDate" style="margin-right: 10px;">End Date:</label>
+                                    <input type="date" id="endDate" name="end_date" class="form-control col-md-2" style="margin-right: 5px;">
+                                    <input type="text" id="endTime" name="end_time" class="form-control col-md-2" style="margin-right: 5px;" placeholder="23:59:59">
+                            </div>
+                        </div>   
+                        <!-- Filter Dropdown Section -->
+                        <div class="filter-row" style="display: flex; align-items: center; margin-bottom: 10px;">
+                            <label for="dropdownFilter" style="margin-right: 30px;">Traffic Direction:</label>
+                            <select id="dropdownFilter" name="service_group" class="form-control col-md-2" style="width: auto; margin-right: 10px;">
+                                <option value="">ALL</option>  
+                                <option value="1">Dom</option> <!-- Set value to 1 for Domestic -->
+                                <option value="3">INT INC</option>
+                                <option value="2">INT OUT</option>
+                            </select>
+                
+                            <label for="dropdownFilter" style="margin-right: 60px;">Call Statistic:</label>
+                            <select id="dropdownFilter" name="call_stat" class="form-control col-md-2" style="width: auto;">
+                                <option value="">ALL</option>
+                                <option value="1">Successful</option> <!-- Set value to 1 for ServiceGroup -->
+                                <option value="2">Failed</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-row" style="display: flex; align-items: center; margin-bottom: 10px;">
+                            <!-- Incoming ANS Filter Section -->
+                            <label for="incomingANS" style="margin-right: 10px;">Incoming Trunk:</label>
+                            <input type="checkbox" id="incomingANS" name="incoming_ans" value="1" style="margin-right: 10px;">
+                            
+                            <select id="providerSelect" name="provider" class="form-control col-md-2" style="width: auto; margin-right: 10px;" disabled>
+                                <option value="">ALL</option>
+                                <option value="23">GP</option>
+                                <option value="24">Robi</option>
+                                <option value="25">BL</option>
+                                <option value="28">TT</option>
+                                <option value="65">ADN</option>
+                                <option value="70">BTS</option>
+                                <option value="72">InterCloud</option>
+                                <option value="73">BracNet</option>
+                                <option value="74">NextOnline</option>
+                                <option value="3">BTRAC(IOS)</option>
+                                <option value="5">Digicon(IOS)</option>
+                                <option value="4">Global Voice(IOS)</option>
+                                <option value="2">MIR(IOS)</option>
+                                <option value="1">NOVO(IOS)</option>
+                                <option value="6">Roots(IOS)</option>
+                                <option value="7">Unique(IOS)</option>
+                            </select>   
+
+                            <!-- Outgoing ANS Filter Section -->
+                            <label for="outgoingANS" style="margin-right: 10px;">Outgoing Trunk:</label>
+                            <input type="checkbox" id="outgoingANS" name="outgoing_ans" value="1" style="margin-right: 10px;">
+                        
+                            <select id="outgoingProviderSelect" name="outgoing_provider" class="form-control col-md-2" style="width: auto;" disabled>
+                                <option value="">ALL</option>
+                                <option value="23">GP</option>
+                                <option value="24">Robi</option>
+                                <option value="25">BL</option>
+                                <option value="28">TT</option>
+                                <option value="65">ADN</option>
+                                <option value="70">BTS</option>
+                                <option value="72">InterCloud</option>
+                                <option value="73">BracNet</option>
+                                <option value="74">NextOnline</option>
+                                <option value="3">BTRAC(IOS)</option>
+                                <option value="5">Digicon(IOS)</option>
+                                <option value="4">Global Voice(IOS)</option>
+                                <option value="2">MIR(IOS)</option>
+                                <option value="1">NOVO(IOS)</option>
+                                <option value="6">Roots(IOS)</option>
+                                <option value="7">Unique(IOS)</option>
+                            </select>
+                        </div>
+                        <div class="filter-row" style="display: flex; align-items: center; margin-bottom: 10px;">
+                            <!-- Incoming ANS Route-->
+                            <label for="incomingANSroute" style="margin-right: 10px;">Incoming IP:</label>
+                            <input type="checkbox" id="incomingANSroute" name="incoming_ans_route" value="1" style="margin-right: 10px;">
+
+                            <select class="form-select-sm" style="width: 450px; margin-right: 10px;" id="incomingANSrouteSelect" name="incoming_ans_route" disabled>
+                                <option value="">Select Route IP</option>
+                                {% for route in outgoing_routes %}
+                                <option value="{{ route.route_name }}">{{ route.description }}({{ route.route_name }})</option>
+                                {% endfor %}
+                            </select>
+                            
+                            <!-- Outgoing ANS Route  -->
+                            <label for="outgoingANSroute" style="margin-right: 10px;">Outgoing IP:</label>
+                            <input type="checkbox" id="outgoingANSroute" name="outgoing_ans_route" value="1" style="margin-right: 10px;">
+                        
+                            <select class="form-select-sm" style="width: 450px" id="outgoingANSrouteInput" name="outgoingANSrouteInput" disabled>
+                                <option value="">Select Route IP</option>
+                                {% for route in outgoing_routes %}
+                                <option value="{{ route.route_name }}">{{ route.description }}({{ route.route_name }})</option>
+                                {% endfor %}
+                            </select>
+
+                        </div>
+                        
+                        <script>
+                        document.getElementById('incomingANS').addEventListener('change', function() {
+                            const providerSelect = document.getElementById('providerSelect');
+                            providerSelect.disabled = !this.checked;
+                        });
+
+                        document.getElementById('incomingANSroute').addEventListener('change', function() {
+                            const incomingANSrouteSelect = document.getElementById('incomingANSrouteSelect');
+                            incomingANSrouteSelect.disabled = !this.checked;
+                        });
+                        
+                        
+                        // Similar logic for Outgoing ANS
+                        document.getElementById('outgoingANS').addEventListener('change', function() {
+                            const outgoingProviderSelect = document.getElementById('outgoingProviderSelect');
+                            outgoingProviderSelect.disabled = !this.checked;
+                        });
+                        
+                        document.getElementById('outgoingANSroute').addEventListener('change', function() {
+                            const outgoingANSrouteInput = document.getElementById('outgoingANSrouteInput');
+                            outgoingANSrouteInput.disabled = !this.checked;
+                        });
+                        </script>
+
+                        <script>
+                            document.getElementById('providerSelect').addEventListener('change', function() {
+                                const providerId = this.value;
+                                const routeSelect = document.getElementById('incomingANSrouteSelect');
+                        
+                                // Clear the existing options
+                                routeSelect.innerHTML = '<option value="">Select Route IP</option>';
+                        
+                                if (providerId) {
+                                    fetch("{% url 'cdr' %}?provider_id=" + providerId, {
+                                        headers: {
+                                            'X-Requested-With': 'XMLHttpRequest' // To ensure Django recognizes this as an Ajax request
+                                        }
+                                    })
+                                    .then(response => response.json())
+                                    .then(data => {
+                                        if (data.routes) {
+                                            // Add new options for the filtered routes
+                                            data.routes.forEach(route => {
+                                                const option = document.createElement('option');
+                                                option.value = route.route_name;
+                                                option.textContent = `${route.description} (${route.route_name})`;
+                                                routeSelect.appendChild(option);
+                                            });
+                                        } else if (data.error) {
+                                            console.error('Error fetching routes:', data.error);
+                                        }
+                                    })
+                                    .catch(error => console.error('Error:', error));
+                                }
+                            });
+
+                            document.getElementById('outgoingProviderSelect').addEventListener('change', function() {
+                                const outproviderId = this.value;
+                                const routeSelect = document.getElementById('outgoingANSrouteInput');
+                        
+                                // Clear the existing options
+                                routeSelect.innerHTML = '<option value="">Select Route IP</option>';
+                        
+                                if (outproviderId) {
+                                    fetch("{% url 'cdr' %}?provider_id=" + outproviderId, {
+                                        headers: {
+                                            'X-Requested-With': 'XMLHttpRequest' // To ensure Django recognizes this as an Ajax request
+                                        }
+                                    })
+                                    .then(response => response.json())
+                                    .then(data => {
+                                        if (data.routes) {
+                                            // Add new options for the filtered routes
+                                            data.routes.forEach(route => {
+                                                const option = document.createElement('option');
+                                                option.value = route.route_name;
+                                                option.textContent = `${route.description} (${route.route_name})`;
+                                                routeSelect.appendChild(option);
+                                            });
+                                        } else if (data.error) {
+                                            console.error('Error fetching routes:', data.error);
+                                        }
+                                    })
+                                    .catch(error => console.error('Error:', error));
+                                }
+                            });
+                        </script>
+                        
+                         
+                    </div>
+                    <button type="submit" class="btn btn-primary ml-3">Apply</button> 
+                </form>
+                <!-- Your main content goes here -->
+            </main>
+            
+        </div>
+    </div>
+
+    {% include 'footer.html' %}
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

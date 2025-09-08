@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BTL Dashboard</title>
+    {% load static %}
+    {% comment %} <link rel="stylesheet" href="{% static 'css/media.css' %}"> {% endcomment %}
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+    <link rel="stylesheet" href="{% static 'css/sidebar.css' %}">
+    <link rel="stylesheet" href="{% static 'css/header.css' %}">
+    <link rel="stylesheet" href="{% static 'css/footer.css' %}">
+    <link rel="stylesheet" href="{% static 'css/settings.css' %}">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <script src="{% static 'js/settings.js' %}" defer></script>
+</head>
+<body>
+    <div class="d-flex">
+        {% include 'sidebar.html' %} 
+        <div class="content">
+            {% include 'header.html' %}
+            <main>
+                <h2>User Settings</h2>
+                <div>
+                    <p><strong>Username:</strong> {{ user.username }}</p>
+                    <p><strong>First Name:</strong> {{ user.first_name }}</p>
+                    <p><strong>Last Name:</strong> {{ user.last_name }}</p>
+                    <p><strong>Email:</strong> {{ user.email }}</p>
+                </div>
+                <button class="btn btn-success" id="changePasswordBtn">Change Password</button>
+                <div id="passwordFormContainer" style="display: none;margin-top: 20px;">
+                    <form method="POST" action="{% url 'settings' %}" data-url="{% url 'settings' %}" data-login-url="{% url 'login' %}">
+                        {% csrf_token %}
+                        <label for="old_password" style="margin-right: 35px;"><strong>Previous Password:</strong></label>
+                        <input type="password" name="old_password" required><br>
+                        {% if errors.old_password_error %}
+                            <small class="text-danger">{{ errors.old_password_error }}</small>
+                        {% endif %}
+                        <br>
+                        <label for="new_password" style="margin-right: 63px;"><strong>New Password:</strong></label>
+                        <input type="password" name="new_password" required><br>
+                        {% if errors.new_password_error %}
+                            <small class="text-danger">{{ errors.new_password_error }}</small>
+                        {% endif %}
+                        <br>
+                        <label for="new_password_confirm"><strong>Re-type New Password:</strong></label>
+                        <input type="password" name="new_password_confirm" required><br>
+                        {% if errors.new_password_confirm_error %}
+                            <small class="text-danger">{{ errors.new_password_confirm_error }}</small>
+                        {% endif %}
+                        <br>
+                        <button type="submit" class="btn btn-success">Confirm</button>
+                    </form>
+                </div>
+            </main>                    
+        </div>
+    </div>
+    {% include 'footer.html' %}
+</body>
+</html>

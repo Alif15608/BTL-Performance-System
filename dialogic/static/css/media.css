@@ -1,0 +1,88 @@
+/* Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    padding-bottom: 0px;
+}
+
+.d-flex {
+    flex: 1;
+}
+
+.content {
+    padding-bottom: 80px;
+    margin-left: 185px;
+    margin-top: 30px;
+    margin-bottom: 50px;
+    padding: 15px;
+    overflow-y: auto;
+    position: relative;
+}
+
+/* Media Queries for All Resolutions */
+@media (min-width: 2560px) {
+    .content {
+        margin-left: 335px;
+        padding: 30px;
+    }
+}
+
+@media (min-width: 1920px) and (max-width: 2559px) {
+    .content {
+        margin-left: 235px;
+        padding: 20px;
+    }
+}
+
+@media (min-width: 1440px) and (max-width: 1919px) {
+    .content {
+        margin-left: 185px;
+        padding: 15px;
+    }
+}
+
+@media (min-width: 1024px) and (max-width: 1439px) {
+    .content {
+        margin-left: 135px;
+        padding: 10px;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+    .content {
+        margin-left: 85px;
+        padding: 10px;
+    }
+}
+
+@media (min-width: 480px) and (max-width: 767px) {
+    .content {
+        margin-left: 0;
+        margin-top: 20px;
+        margin-bottom: 40px;
+        padding: 10px;
+    }
+}
+
+@media (min-width: 320px) and (max-width: 479px) {
+    .content {
+        margin-top: 10px;
+        margin-bottom: 30px;
+        padding: 5px;
+    }
+}
+
+@media (max-width: 319px) {
+    .content {
+        margin-top: 5px;
+        margin-bottom: 20px;
+        padding: 5px;
+    }
+}

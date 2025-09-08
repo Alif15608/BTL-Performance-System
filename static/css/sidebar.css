@@ -1,0 +1,20 @@
+/* Sidebar fixed to the left */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh; /* Full height of the screen */
+    width: 190px;
+    background-color: #f8f9fa;
+    padding: 15px;
+    overflow-y: auto; /* Allow scrolling within the sidebar if content is too long */
+}
+.logo-text {
+    display: flex;
+    align-items: center; /* Aligns items vertically centered */
+    margin-bottom: 20px; /* Adds space below the logo and text */
+}
+.logo-text img {
+    margin-right: 10px; /* Adds space between the logo and the text */
+}
+

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BTL Dashboard</title>
+    {% load static %}
+    {% comment %} <link rel="stylesheet" href="{% static 'css/media.css' %}"> {% endcomment %}
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+    <link rel="stylesheet" href="{% static 'css/table.css' %}">
+    <link rel="stylesheet" href="{% static 'css/sidebar.css' %}">
+    <link rel="stylesheet" href="{% static 'css/header.css' %}">
+    <link rel="stylesheet" href="{% static 'css/footer.css' %}">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="d-flex">
+        {% include 'sidebar.html' %} 
+        <div class="content">
+            {% include 'header.html' %}
+            <main>
+                <h1>Welcome to Bangla Telecom Dashboard</h1>
+                <div class="table-container">
+                    <table id="resultsTable" class="table table-sm table-striped table-bordered border-dark table-hover">
+                        <thead class="thead-dark">
+                            <tr>
+                                <th>Job ID</th>
+                                <th>Job Name</th>
+                                <th>Switch ID</th>
+                                <th>Creation Time</th>
+                                <th>Completion Time</th>                                                       
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for job in jobs %}
+                            <tr>
+                                <td>{{ job.Jobid }}</td>
+                                <td>{{ job.JobName }}</td>
+                                <td>{{ job.SwitchId }}</td>
+                                <td>{{ job.CreationTime }}</td>
+                                <td>{{ job.CompletionTime }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </main>    
+        </div>
+    </div>
+    {% include 'footer.html' %}
+</body>
+</html>

@@ -1,0 +1,129 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+.d-flex {
+    flex: 1; 
+}
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh; /* Full height of the screen */
+    width: 250px;
+    background-color: #f8f9fa;
+    padding: 15px;
+    overflow-y: auto; /* Allow scrolling within the sidebar if content is too long */
+}
+/* Header fixed to the top */
+header {
+    position: fixed;
+    top: 0;
+    left: 250px; /* Offset by the sidebar width */
+    right: 0;
+    height: 50px; /* Adjust header height */
+    background-color: #f8f9fa;
+    z-index: 1001; /* Higher z-index to stay on top */
+    display: flex;
+    align-items: center;
+    padding: 0 15px;
+}
+/* Footer fixed to the bottom */
+footer {
+    position: fixed;
+    bottom: 0;
+    left: 250px; /* Offset by the sidebar width */
+    right: 0;
+    height: 50px; /* Match the image height or adjust as needed */
+    background-color: #f8f9fa;
+    z-index: 1001;
+    text-align: center;
+    padding: 10px;
+    display: flex;
+    justify-content: center; /* Center the content horizontally */
+    align-items: center; /* Center the content vertically */
+    box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1); /* Optional: add a subtle shadow */
+}
+/* Add padding to the main content */
+.content {
+    padding-bottom: 80px; /* Ensure enough space for the footer */
+}
+
+/* Content area - positioned to take up remaining space */
+.content {
+    margin-left: 250px; /* Offset content by sidebar width */
+    margin-top: 40px; /* Offset content by header height */
+    margin-bottom: 50px; /* Offset content by footer height */
+    padding: 15px;
+    overflow-y: auto; /* Allow content scrolling */
+    position: relative; /* Ensure the content is scrollable */
+}
+.logo-text {
+    display: flex;
+    align-items: center; /* Aligns items vertically centered */
+    margin-bottom: 20px; /* Adds space below the logo and text */
+}
+
+.logo-text img {
+    margin-right: 10px; /* Adds space between the logo and the text */
+}
+    
+.filters {
+    margin-bottom: 20px; /* Space below the filters */
+}
+
+.filter-row {
+    margin-bottom: 10px; /* Space between each filter row */
+}
+
+.filters label {
+    margin-right: 10px; /* Space between label and input */
+}
+
+.btn-primary {
+    background-color: #007bff; /* Bootstrap primary color */
+    border-color: #007bff;
+}
+.search-btn {
+    border-bottom: 0px solid black; /* Adds black border line below the button */
+    margin-top: 0px; /* Optional: Adds some space between the button and the form content */
+}
+.header-container {
+    display: flex;
+    align-items: center; /* Vertically aligns the button and header */
+    justify-content: space-between; /* Adds space between header and button */
+    margin-bottom: 0px; /* Optional: Space below this section */
+}
+
+.header-container h6 {
+    margin: 0; /* Remove any default margins */
+}
+.table-container {
+    max-height: 435px; /* Adjust the height as needed */
+    overflow-y: auto;
+    overflow-x: auto; /* This ensures horizontal scrolling */
+    margin-bottom: 0px; /* Ensure space for footer */
+}
+table {
+    width: 100%; /* Ensure table takes up full width */
+    border-collapse: collapse;
+}
+thead th {
+    position: sticky;
+    top: 0;
+    background-color: #343a40; /* Background color for the header */
+    color: white; /* Text color */
+    z-index: 10; /* Ensure it stays above the body rows */
+    text-align: left;
+}
+th, td {
+    padding: 8px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}

@@ -1,0 +1,134 @@
+<div class="sidebar">
+    <div class="logo-text">
+        <a href="{% url 'home' %}">
+            {% load static %}
+            {% comment %} <link rel="stylesheet" href="{% static 'css/media.css' %}"> {% endcomment %}
+            <link rel="stylesheet" href="{% static 'css/sidemenu.css' %}">
+            <img src="{% static 'images/btl05.png' %}" alt="Mir Tel Logo" width="150" height="70">
+        </a>
+    </div>
+    <ul class="list-unstyled" >
+        <li><a href="{% url 'home' %}">Dashboard</a></li>
+        <li><a href="{% url 'country_wise_performance' %}">Country-Wise</a></li>
+        <li class="dropdown">
+            <a href="#" class="toggle" onclick="toggle(event)">CDR 
+                <span class="caret"></span>
+            </a>
+            <ul class="dropdown-menu_1"> {% comment %} style="position: absolute" {% endcomment %}
+                <li><a href="{% url 'domestic' %}">Dom</a></li>
+                <li><a href="{% url 'intinc' %}">Int. Inc</a></li>
+                <li><a href="{% url 'intout' %}">Int. Out</a></li>
+            </ul>
+        </li>
+        <li class="dropdown">
+            <a href="#" class="toggle" onclick="toggleDropdown(event)">Performance Query
+                <span class="caret"></span>
+            </a>
+            <ul class="dropdown-menu">
+                <li>
+                    <a href="#" class="toggle" onclick="toggle_1(event)">Domestic
+                        <span class="caret"></span>
+                    </a>
+                    <ul class="dropdown-menu_2">
+                        <li><a href="{% url 'dom_performance_ip' %}">IP Wise</a></li>
+                        <li><a href="{% url 'dom_performance_partner' %}">Trunk Wise</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#" class="toggle" onclick="toggle_2(event)">Int. Inc
+                        <span class="caret"></span>
+                    </a>
+                    <ul class="dropdown-menu_2"> 
+                        <li><a href="{% url 'inc_performance_ip' %}">IP Wise</a></li>
+                        <li><a href="{% url 'inc_performance_partner' %}">Trunk Wise</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#" class="toggle" onclick="toggle_3(event)">Int. Out
+                        <span class="caret"></span>
+                    </a>
+                    <ul class="dropdown-menu_2">
+                        <li><a href="{% url 'out_performance_ip' %}">IP Wise</a></li>
+                        <li><a href="{% url 'out_performance_partner' %}">Trunk Wise</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </li>
+        <li><a href="{% url 'home' %}">Graph</a></li>
+        <li><a href="{% url 'home' %}">Report</a></li>
+        <li><a href="{% url 'logout' %}">Log Out</a></li>
+    </ul>
+</div>
+
+<script>
+    function toggleDropdown(event) {
+        event.preventDefault();  // Prevent default link behavior
+        const dropdownMenu = event.target.nextElementSibling;
+        const caretIcon = event.target.querySelector('.caret');
+
+        // Toggle the display of the dropdown menu
+        if (dropdownMenu.style.display === "block") {
+            dropdownMenu.style.display = "none";
+            caretIcon.classList.remove('caret-up');
+        } else {
+            dropdownMenu.style.display = "block";
+            caretIcon.classList.add('caret-up');
+        }
+    }
+    function toggle(event) {
+        event.preventDefault();  // Prevent default link behavior
+        const dropdownMenu = event.target.nextElementSibling;
+        const caretIcon = event.target.querySelector('.caret');
+
+        // Toggle the display of the dropdown menu
+        if (dropdownMenu.style.display === "block") {
+            dropdownMenu.style.display = "none";
+            caretIcon.classList.remove('caret-up');
+        } else {
+            dropdownMenu.style.display = "block";
+            caretIcon.classList.add('caret-up');
+        }
+    }
+    function toggle_1(event) {
+        event.preventDefault();  // Prevent default link behavior
+        const dropdownMenu = event.target.nextElementSibling;
+        const caretIcon = event.target.querySelector('.caret');
+
+        // Toggle the display of the dropdown menu
+        if (dropdownMenu.style.display === "block") {
+            dropdownMenu.style.display = "none";
+            caretIcon.classList.remove('caret-up');
+        } else {
+            dropdownMenu.style.display = "block";
+            caretIcon.classList.add('caret-up');
+        }
+    }
+    function toggle_2(event) {
+        event.preventDefault();  // Prevent default link behavior
+        const dropdownMenu = event.target.nextElementSibling;
+        const caretIcon = event.target.querySelector('.caret');
+
+        // Toggle the display of the dropdown menu
+        if (dropdownMenu.style.display === "block") {
+            dropdownMenu.style.display = "none";
+            caretIcon.classList.remove('caret-up');
+        } else {
+            dropdownMenu.style.display = "block";
+            caretIcon.classList.add('caret-up');
+        }
+    }
+    function toggle_3(event) {
+        event.preventDefault();  // Prevent default link behavior
+        const dropdownMenu = event.target.nextElementSibling;
+        const caretIcon = event.target.querySelector('.caret');
+
+        // Toggle the display of the dropdown menu
+        if (dropdownMenu.style.display === "block") {
+            dropdownMenu.style.display = "none";
+            caretIcon.classList.remove('caret-up');
+        } else {
+            dropdownMenu.style.display = "block";
+            caretIcon.classList.add('caret-up');
+        }
+    }
+</script>

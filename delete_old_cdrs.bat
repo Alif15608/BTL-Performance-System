@@ -1,0 +1,1 @@
+powershell.exe -ExecutionPolicy Bypass -File "C:\Performance_System\icx\delete_old_cdrs.ps1"
